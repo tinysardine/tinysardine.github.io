@@ -1,12 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tiny Sardine</title>
-<meta http-equiv="refresh" content="0;url=donut-dynasty/privacy.html">
+<meta name="description" content="Tiny Sardine makes Donut Dynasty, an idle tycoon for Android: from one small shop to ships that carry your donuts all over the world.">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:500 900;font-display:swap}
+:root{color-scheme:light;
+--sky:#f3e8d2;--ha1:#f5dfb6;--ha2:#f1cd90;--ha3:#ecb869;--sun:#dd9a48;--cr:#dd9a48;--cloud:#fffaf0;--str:#6d5b45;
+--h0:#d3dcc4;--h1:#b4c9ae;--h2:#93b392;--h4:#5f7f5b;--tree:#4d6e50;--wall:#fdf5e4;--wall2:#f0dfc0;--roof:#c8642d;--roof2:#a94f22;--win:#46615f;--dark:#33443f;
+--w1:#8dbab0;--w2:#5f9c98;--w3:#3f7f81;--w4:#2c6266;--foam:#fbf2df;--hull:#c8642d;--hull2:#f6e8cb;--hull3:#2c6266;--coat:#e3aa3f;--skin:#e9b48c;--sail:#fdf3df;--gull:#fffaf0;
+--a:#2c6266;--b:#173c4a;--k1:#c8642d;--k2:#d9a45b;--k3:#e58a76;--k4:#9bb89b;--k5:#5f8a66;--k6:#f0d9a8;--sd1:#4f7069;--sd2:#a98d5f;--sd3:#d0a768;--tin:#d5dcd3;--tag:#faf0db;--twig:#b37a45;--line:#f6ead0;--rod:#33443f;--shc:#14232b;--glow:0;--nto:0;--foot:#33281a;--gal:#33443f;--pane:#b5cfc6;--mark:#c8642d;--quay:#cdb98f;--quay2:#e6d7b3;--post:#6d5b45;--sd4:#dbb77b;--bulb:#fff6dc;
+--wp:#f8e9c9;--wp2:#eed9ac;--wp3:#d3ad68;--g1:#e3b768;--g2:#c3914a;--g3:#8f652f;--dd:#d2713b;--p1:#9ed3c5;--p2:#f0c56c;--p3:#ee9f8a;--p4:#bfadde;--l1:#d65f80;--l2:#b8862f;--l3:#c8642d;--l4:#6c60a6;--lmp:.5}
+:root.nt{color-scheme:dark;
+--sky:#1b2150;--ha1:#232a60;--ha2:#2c3472;--ha3:#3a4387;--sun:#f7edd2;--cr:#e2d5b4;--cloud:#454e93;--str:#8b90c4;
+--h0:#2f3873;--h1:#2a3268;--h2:#252d5e;--h4:#1a2047;--tree:#161b3e;--wall:#434c8a;--wall2:#373f78;--roof:#6d4a7c;--roof2:#563a68;--win:#ffd574;--dark:#12163a;
+--w1:#33448a;--w2:#2a3978;--w3:#212e67;--w4:#192456;--foam:#7f8dd0;--hull:#94506a;--hull2:#c9bfd0;--hull3:#27306a;--coat:#c79346;--skin:#b88a86;--sail:#8e93c6;--gull:#8f98d6;
+--a:#192456;--b:#0f1539;--k1:#8a4470;--k2:#7a6aa0;--k3:#a8588c;--k4:#4f7296;--k5:#33507c;--k6:#8d86b8;--sd1:#262c5c;--sd2:#3a3a6c;--sd3:#4d477c;--tin:#7f86ba;--tag:#f1e6cf;--twig:#80608a;--line:#aab0e0;--rod:#b9a07a;--shc:#03051a;--glow:1;--nto:1;--foot:#fff3d8;--gal:#6a70b4;--pane:#ffd98a;--mark:#ffd574;--quay:#4b5492;--quay2:#6f79b8;--post:#20264f;--sd4:#5a528c;--bulb:#fffdf0;
+--wp:#ecc88f;--wp2:#ddb173;--wp3:#b98447;--g1:#a9774f;--g2:#7c5250;--g3:#4f3850;--dd:#9a4c51;--p1:#83bcb4;--p2:#e2aa57;--p3:#d2807a;--p4:#a08ccb;--l1:#a34d78;--l2:#86693f;--l3:#95505a;--l4:#4d4a96;--lmp:1}
+*{box-sizing:border-box}
+html{background:var(--b)}
+body{margin:0;color:#2f2a22;font:500 18px/1.45 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;overflow-x:clip}
+h1,h2,p{margin:0}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+svg,img{display:block}svg{overflow:visible}
+h1,h2{font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.03em;line-height:.92}
+:focus-visible{outline:3px solid #ffd574;outline-offset:5px;border-radius:6px}#cord:focus-visible{outline-color:#14232b}.nt #cord:focus-visible{outline-color:#ffd574}
+/* a piece of paper: the lit rim of the cut, the sheet, its grain */
+.fl{fill:var(--c)}.rm{fill:color-mix(in srgb,var(--c),#fff 45%)}.gr{fill:url(#grain)}
+.ln .fl{fill:none;stroke:var(--c)}.ln .rm{fill:none;stroke:color-mix(in srgb,var(--c),#fff 40%)}.ln path{stroke-linecap:round;stroke-linejoin:round}
+.sw path{fill:none;stroke:var(--shc);stroke-linejoin:round;stroke-linecap:round}
+.gl{opacity:var(--glow)}.nite{opacity:var(--nto)}
+.ly,.at{position:absolute;pointer-events:none}
+#sea{position:relative;overflow:clip}
+#top{position:relative;overflow:hidden;background:var(--sky)}
+.deep{position:relative;background:var(--gr) var(--sh)}#catch{--sh:var(--a);--nx:var(--b);background:linear-gradient(#0000 38%,#0620304d),var(--gr) var(--sh)}#bed{--sh:var(--b)}
+/* far paper goes down slower than the page. The browser does this by itself, in step with the scroll */
+@supports(animation-timeline:scroll()){.par{animation:par linear both;animation-timeline:scroll(root);animation-range:0px var(--ht)}}
+@keyframes par{to{transform:translateY(var(--pz))}}
+.wv{animation:wv var(--t,8s) ease-in-out infinite alternate}@keyframes wv{from{transform:translateX(-11px)}to{transform:translateX(11px)}}
+.sway{animation:sway 6.5s ease-in-out infinite alternate;transform-origin:var(--ox,50%) var(--oy,0)}@keyframes sway{from{transform:rotate(calc(var(--r,1.6deg)*-1))}to{transform:rotate(var(--r,1.6deg))}}
+.bob{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+.swell{animation:swell 3.4s ease-in-out infinite alternate}@keyframes swell{from{transform:translateY(-3.5px)}to{transform:translateY(3.5px)}}
+.pitch{animation:pitch 4.7s ease-in-out infinite alternate}@keyframes pitch{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.bub{animation:bub var(--t) linear var(--w) infinite;opacity:0}@keyframes bub{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:.85}50%{transform:translate(12px,calc(var(--u)*-.5)) scale(.9)}88%{opacity:.7}100%{transform:translate(-6px,calc(var(--u)*-1));opacity:0}}
+.pk{animation:pk var(--t) ease-in-out var(--w) infinite alternate}@keyframes pk{from{opacity:.05;transform:translate(0,0)}to{opacity:1;transform:translate(10px,-22px)}}
+#tag h1{position:absolute}
+/* the line: dark against the sky, pale under water */
+#str{width:2px;background:linear-gradient(var(--str) calc(var(--dry) - 14px),var(--line) calc(var(--dry) + 14px));opacity:.92}
+/* the catch */
+#rig{top:0;z-index:3}#run{position:absolute;overflow:hidden}#ext{position:absolute;width:2px;background:var(--line);opacity:.92;transform-origin:50% 100%;will-change:transform}
+#go,#hung{position:absolute;left:0;top:0;width:0}#hung>*,#cargo>*,.pc>*{position:absolute}#rig img,.pc img{max-width:none}#go,.card{will-change:transform}#cargo,.pc,#words{will-change:opacity}.bare .loop{visibility:hidden}
+#words{transition:opacity .28s}#words.away{opacity:0}#words h2:focus{outline:0}
+#words{position:absolute;z-index:3;color:#fbf2df;text-shadow:0 2px 1px #0d222a99,0 7px 12px #0d222a66}
+#words h2{font-size:var(--f)}#words p{font-size:var(--g);line-height:1.42;margin-top:.75em;max-width:23em;text-wrap:pretty}
+#words .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:1.15em;font-size:18px;font-weight:600;line-height:1.2}#words .links a{padding:7px 0;text-underline-offset:4px;text-decoration-thickness:2px}#words .links a:hover{color:#ffd574}
+#words .a{text-decoration:underline;opacity:.75}
+#words .soon{text-shadow:none;color:#2f2a22;background:var(--gr) var(--tag);font-weight:700;font-size:18px;line-height:1.2;padding:9px 20px 11px 18px;transform:rotate(-1.2deg);clip-path:polygon(0 5%,99% 0,100% 94%,1% 100%)}
+.fish{position:absolute;left:0;top:0;z-index:2;width:104px;height:56px;margin:-28px 0 0 -52px;cursor:pointer;touch-action:manipulation;will-change:transform}
+.fish .tl{animation:tail .46s ease-in-out infinite alternate;transform-origin:4px 0}@keyframes tail{from{transform:scaleX(1) skewY(-9deg)}to{transform:scaleX(.72) skewY(9deg)}}
+/* the cord for night */
+#cord{position:absolute;z-index:8;right:clamp(14px,3.4vw,54px);top:0;width:64px;height:190px;pointer-events:none;cursor:grab}#cord:active{cursor:grabbing}#grip{position:absolute;left:0;top:88px;width:64px;height:102px;pointer-events:auto;touch-action:none}
+#cord span,#cord svg{position:absolute;left:0;top:0;pointer-events:none}#cord span{width:64px;height:190px;will-change:transform;transform-origin:32px 0}#warm{position:absolute;left:0;top:0;z-index:9;opacity:.004;pointer-events:none}#warm i{position:absolute;left:48px;top:0;width:48px;height:48px;border-radius:50%;background:radial-gradient(#fff6cfcc,#ffe19a66 22%,#ffd57400 66%);will-change:transform}#warm i+i{left:96px;border-radius:0}.veil{position:fixed;inset:0;z-index:7;opacity:0;pointer-events:none;will-change:opacity}#gold{background:#f3d199}#dim{background:#12183f}
+/* the tin on the seabed */
+#shelf{left:0;right:0;z-index:0}#shelf.many{pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:pointer;user-select:none;-webkit-user-select:none}.can,.leaf,.card,.card>*,.tiny,.tiny svg,.lmp,.lid,.roll,.key,.can>svg{position:absolute}
+.can{top:0;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.35,.1,.2,1),opacity .35s}.many .can{will-change:transform,opacity}.many .lid,.many .lid>div,.many .roll,.many .bar{will-change:transform}.many .far,.many .halo{will-change:opacity}.many .can:not(.open) *{animation-play-state:paused}.still,.drag .can{transition:none}.can>svg{left:0;top:0;pointer-events:none}.many .can{cursor:default}.can *{pointer-events:none}.far{position:absolute;inset:0;background:var(--sh);opacity:0;pointer-events:none;transition:opacity .5s}
+.card{left:0;top:0;width:100%;height:100%;pointer-events:auto;touch-action:manipulation;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.card>svg{left:0;top:0}.gh{fill:none;stroke:var(--wp3);stroke-width:.045;stroke-linecap:round;stroke-linejoin:round}.gh text{fill:var(--wp3);stroke:none}.gp{fill:none;stroke:var(--c);stroke-width:.055;stroke-linecap:round;stroke-linejoin:round}.gp text{fill:var(--c);stroke:none}
+@media(hover:hover){.card:hover{transform:rotate(0) translateY(-4px)}}.card:focus-visible{outline:0}.card:focus-visible::after{content:"";position:absolute;inset:-3px;border:3px solid #14232b;border-radius:5px;box-shadow:0 0 0 3px #ffd574}
+.card .pc{width:0;height:0}.card.out .pc{opacity:0}.card.in .pc{animation:in .5s cubic-bezier(.3,1.7,.5,1)}@keyframes in{from{transform:translateY(-6px) rotate(3deg) scale(1.05)}}
+.card b{left:0;right:0;bottom:4px;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1;color:#2f2a22;text-align:center;text-wrap:balance}
+.tiny{width:0;height:0;-webkit-tap-highlight-color:transparent}.tiny svg,.tiny svg *{pointer-events:auto;cursor:pointer}.tiny>div>div{will-change:transform}.tiny .tl{transform-origin:4px 0}.fin{animation:fin .7s ease-in-out infinite alternate;transform-origin:61px 7px}@keyframes fin{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.room{position:absolute;overflow:hidden}.lmp{translate:-50% -50%;border-radius:50%;background:radial-gradient(#ffd574b8,#ffc65752 32%,#ffc65700 68%);opacity:calc(var(--lmp)*var(--dim,1))}
+.halo{pointer-events:none;position:absolute;inset:-34% -22% -20%;background:radial-gradient(closest-side,#ffce6a5c,#ffc65726 55%,#ffc65700);opacity:0;transition:opacity 1.2s .3s}.open .halo{opacity:calc(var(--lmp)*var(--lmp))}
+.lid{overflow:hidden}.lid,.lid>div,.roll,.bar{transition:transform .36s cubic-bezier(.4,.1,.6,1)}.open .lid,.open .lid>div,.open .roll,.open .bar{transition:transform 1s cubic-bezier(.5,.08,.3,1)}.bar{transform:scaleY(.42);transform-origin:50% 100%}
+.open .lid{transform:translateY(-100%)}.open .lid>div{transform:translateY(100%)}.open .roll{transform:translateY(var(--up))}.open .bar{transform:none}
+.go .key svg{animation:key .36s linear 3}@keyframes key{50%{transform:scaleY(.1)}}
+/* the arrows under the tins */
+#nav{position:absolute;translate:-50% 0;display:flex;align-items:center;gap:6px;z-index:2}#nav button{width:48px;height:48px;border-radius:50%;touch-action:manipulation;transition:transform .15s}#nav button:active{transform:scale(.92)}#nav button:focus-visible{outline-color:#14232b;outline-offset:-1px;border-radius:50%}.nt #nav button:focus-visible{outline-color:#ffd574}#nav button:disabled{opacity:.35;cursor:default}
+#nav span{display:flex;align-items:center}#nav i{display:grid;place-items:center;width:24px;height:44px;cursor:pointer}#nav i::before{content:"";width:10px;height:9px;border-radius:50%;background:var(--foot);opacity:.38}#nav i.on::before{width:21px;height:21px;opacity:1;border-radius:0;background:var(--mark);clip-path:polygon(50% 0,63% 34%,99% 35%,70% 57%,80% 93%,50% 72%,20% 93%,30% 57%,1% 35%,37% 34%)}#nav b{min-width:62px;text-align:center;color:var(--foot);font-size:18px}#nav p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the ruler at the right edge: with a mouse it is the page's scrollbar */
+html{scrollbar-width:thin;scrollbar-color:var(--k1) var(--b)}.ruled{scrollbar-width:none}.ruled::-webkit-scrollbar{display:none}
+#gauge{position:fixed;right:9px;width:46px;z-index:6;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}#gauge>svg,#gauge b,#gauge b svg,#gauge .fill{position:absolute;left:0;top:0;pointer-events:none}
+#gauge .fill{left:34px;top:35px;width:3px;height:var(--len);border-radius:2px;background:var(--mark);transform-origin:50% 0;transform:scaleY(var(--q,0));will-change:transform}
+#gauge .thumb{left:6px;top:23px;width:38px;height:24px;pointer-events:auto;cursor:grab;transform:translateY(calc(var(--q,0)*var(--len)));will-change:transform}#gauge.held,#gauge.held .thumb{cursor:grabbing}
+#gauge .thumb svg{transition:transform .18s}#gauge .thumb:hover svg,#gauge.held .thumb svg{transform:translateX(-3px) scale(1.06)}
+@supports(animation-timeline:scroll()){#gauge .thumb,#gauge .fill{animation:sink linear both;animation-timeline:scroll(root)}#gauge .fill{animation-name:fill}}@keyframes sink{from{transform:none}to{transform:translateY(var(--len))}}@keyframes fill{from{transform:scaleY(0)}to{transform:none}}
+@media(max-width:699px){#gauge{right:1px;scale:.78;transform-origin:100% 50%}}
+/* the seabed */
+noscript>*{margin:28px 28px 0;color:#fbf2df}
+footer p{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:16px;font-weight:600;color:var(--foot)}
+@media(max-width:639px){#words p{margin-left:auto;margin-right:auto}#words .links{justify-content:center;gap:5px 26px}#words .soon{order:-2}#words .links::before{content:"";order:-1;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.bub{opacity:.6}}
+</style>
 </head>
 <body>
-<p><a href="donut-dynasty/privacy.html">Donut Dynasty: Privacy Policy</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<!-- one of each kind of glow, too faint to be seen: the graphics card gets them ready now and not in the middle of the first pull on the cord -->
+<div id="warm" aria-hidden="true"><svg width="48" height="48"><defs><radialGradient id="wa"><stop stop-color="#ffd574"/><stop offset=".4" stop-color="#ffc657" stop-opacity=".4"/><stop offset="1" stop-color="#ffc657" stop-opacity="0"/></radialGradient><linearGradient id="wb"><stop stop-color="#fff3c4"/><stop offset=".1" stop-color="#ffe9a6" stop-opacity=".6"/><stop offset=".4" stop-color="#ffdf92" stop-opacity=".2"/><stop offset="1" stop-color="#ffdf92" stop-opacity="0"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#wa)"/><path d="M0 22L48 4V44L0 26Z" fill="url(#wb)"/></svg><i></i><i></i></div>
+<main id="sea"></main>
+<i class="veil" id="gold" aria-hidden="true"></i><i class="veil" id="dim" aria-hidden="true"></i>
+<noscript><h1>Tiny Sardine</h1><h2>Donut Dynasty</h2><p>Every dynasty starts with one small shop. Take over the street, then the mill, then the harbor, until ships carry your donuts all over the world. An idle tycoon for Android.</p><p>Soon on Google Play</p><p><a href="https://tinysardine.github.io/donut-dynasty/privacy">Privacy policy</a></p></noscript>
+<script src="sea.js"></script>
 </body>
 </html>
