@@ -1,0 +1,28 @@
+/* The tiny sardine of the studio's logo, drawn like everybody else here. KIT.sardine(g, P): round the middle of its body, 0, 0, its nose to the right, about 92 long and 42 high, lying level; the leap of the logo is rot = KIT.sardine.LEAP.
+   P: bend: how its body curves (plus: nose and tail go down), tail: how its tail fin is turned, fin: how its arm is turned, look [x, y], lid, glad: its eye shut, an arch, mouth: 'smile' | 'flat' | 'oh' | 'cheer', lw: how thick the line is */
+(function () {
+  'use strict';
+  const K = window.KIT, lerp = K.lerp, INK = '#143c47', TEAL = '#2f8f96', DEEP = '#1f6a74', SIDE = '#d3efec', SIDE2 = '#a9d6d4', MILK = '#fffaf0', LEAP = -0.2637, C = Math.cos(-LEAP), S = Math.sin(-LEAP);
+  // the logo's own lines; on(x, y) turns the fish level and makes its length 92 units
+  const on = (x, y) => { const a = (x - 772) / 10, b = (y - 612) / 10; return [a * C - b * S, a * S + b * C]; }, D = {
+    body: 'M340 712C430 500 690 377 945 377 1060 377 1160 410 1225 473 1222 560 1010 811 620 811 500 811 400 770 340 722Z', back: 'M330 706C430 480 690 340 945 340 1080 340 1180 390 1240 473 900 490 600 590 330 712Z', belly: 'M440 764C760 772 1000 692 1168 572 1090 730 858 840 640 840 560 840 480 800 440 764Z',
+    tail: 'M384 690C300 668 232 634 186 609 169 600 160 613 171 628 204 674 250 706 257 752 262 800 243 846 247 896 249 917 264 918 274 901 300 856 334 798 384 744Z', top: 'M548 486C588 400 676 336 792 371L800 420 600 480Z', arm: 'M757 648L864 638C884 704 852 792 783 832 734 782 730 712 757 648Z'
+  }, LINES = { gill: [[897, 460], [888, 535], [908, 610], [956, 672]], smile: [[1092, 590], [1124, 598], [1152, 584], [1172, 556]], tail: [[[336, 705], [262, 674], [206, 634]], [[340, 722], [300, 760], [272, 866]]], top: [[[606, 446], [640, 402], [690, 378]], [[668, 424], [706, 394], [748, 380]]], arm: [[[794, 660], [778, 722], [784, 796]], [[828, 656], [828, 718], [802, 784]]] };
+  const made = {}; for (const k in D) made[k] = K.outline(D[k]);
+  const sardine = K.sardine = (g, P) => {
+    const q = (P.bend || 0) / 60, bent = (x, y) => Math.abs(q) < 1e-4 ? [x, y] : [Math.sin(x * q) / q - y * Math.sin(x * q), (1 - Math.cos(x * q)) / q + y * Math.cos(x * q)], lw = P.lw || 3.6, joint = on(360, 716), arm = on(810, 643);
+    const turned = (x, y, c, a) => { const s = Math.sin(a), k = Math.cos(a); return [c[0] + (x - c[0]) * k - (y - c[1]) * s, c[1] + (x - c[0]) * s + (y - c[1]) * k]; }, body = (x, y) => bent(...on(x, y)), tail = (x, y) => bent(...turned(...on(x, y), joint, P.tail || 0)), fin = (x, y) => bent(...turned(...on(x, y), arm, P.fin || 0));
+    const path = (k, f) => made[k]((x, y, o) => { const p = f(x, y); o[0] = p[0]; o[1] = p[1]; }), soft = (pts, f) => K.smooth(pts.map((p) => f(p[0], p[1]))), B = path('body', body), rays = (list, f) => list.forEach((l) => K.line(g, soft(l, f), DEEP, 1.5)), A = path('arm', fin);
+    const Tail = path('tail', tail), Top = path('top', body); K.ink(g, [Tail, Top, B], null, INK, lw); g.fillStyle = TEAL; g.fill(Tail); g.fill(Top); rays(LINES.tail, tail); rays(LINES.top, body); K.line(g, Tail, INK, lw * 0.5); g.fillStyle = SIDE; g.fill(B);
+    K.inside(g, B, () => { g.fillStyle = MILK; g.fill(path('belly', body)); g.fillStyle = TEAL; g.fill(path('back', body)); K.tone(g, B, 'rgba(20,60,71,.16)', 2.6, 3.4); }); for (const [x, y] of [[516, 690], [597, 667], [678, 644]]) { const p = body(x, y); K.dot(g, p[0], p[1], 1.9, TEAL); }
+    K.line(g, soft(LINES.gill, body), SIDE2, 2.2); { const p = body(1046, 606); K.ovals(g, '#ff9d8e', [[p[0], p[1], 4.4, 3, 0.06]]); } K.line(g, soft([[600, 444], [700, 404], [800, 392]], body), '#8fd6d3', 2); K.ink(g, A, TEAL, INK, lw * 0.72); rays(LINES.arm, fin);
+    const e = body(1036, 484), r = 8.6, look = P.look || [0, 0], E = K.oval(e[0], e[1], r); if (!P.glad && P.lid > 0.55) K.line(g, K.smooth([[e[0] - 7.2, e[1] - 0.5], [e[0] - 3.8, e[1] + 3.4], [e[0] + 0.4, e[1] + 4.6], [e[0] + 4.4, e[1] + 3.2], [e[0] + 7.2, e[1] - 0.6]]), INK, lw * 1.05); else if (P.glad) { K.line(g, K.smooth([[e[0] - 7.4, e[1] + 2.6], [e[0] - 4.6, e[1] - 3.6], [e[0] + 0.4, e[1] - 6], [e[0] + 5.2, e[1] - 3.4], [e[0] + 7.6, e[1] + 2.8]]), INK, lw * 1.05); } else { K.ink(g, E, '#ffffff', INK, lw * 0.72); K.inside(g, E, () => { const x = e[0] + look[0] * 3.2, y = e[1] + look[1] * 3.2; K.dot(g, x, y, 5.1, INK); K.dot(g, x + 1.5, y - 1.9, 1.8, '#ffffff'); if (P.lid > 0.02) { g.fillStyle = TEAL; g.fillRect(e[0] - 12, e[1] - r - 1, 24, 2 * r * P.lid + 1); g.fillStyle = INK; g.fillRect(e[0] - 12, e[1] - r + 2 * r * P.lid, 24, lw * 0.6); } }); }
+    const m = P.mouth || 'smile'; if (m === 'smile') K.line(g, soft(LINES.smile, body), INK, 2.4); else if (m === 'flat') K.line(g, soft([[1106, 594], [1134, 584], [1160, 572]], body), INK, 2.4); else {   // open, seen from the side: its lips stand apart before its nose, and one looks into it. wide: how far, in radians
+      const wide = m === 'oh' ? 0.34 : 0.62, c = on(1070, 592), lip = on(1223, 520), low = turned(lip[0] - 2.4, lip[1] + 1.2, c, wide), W = new Path2D(), go = (k, ...l) => W[k](...l.flatMap((p) => bent(p[0], p[1])));
+      go('moveTo', c); go('quadraticCurveTo', [lerp(c[0], lip[0], 0.55), c[1] - 1.6], lip); go('quadraticCurveTo', [lip[0] + 1.2, (lip[1] + low[1]) / 2], low); go('quadraticCurveTo', [lerp(c[0], low[0], 0.5) - 1.4, lerp(c[1], low[1], 0.62) + 1.6], c); W.closePath();
+      K.ink(g, W, '#8a2446', INK, lw * 0.9); K.inside(g, W, () => { const q = bent(lerp(c[0], low[0], 0.72), lerp(c[1], low[1], 0.8) + 0.6); K.ovals(g, '#ff8fa3', [[q[0], q[1], 6, 3, wide * 0.8]]); });
+    }
+  };
+
+  Object.assign(sardine, { INK: INK, LEAP: LEAP, TEAL: TEAL, DEEP: DEEP });
+})();

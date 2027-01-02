@@ -1,0 +1,21 @@
+/* The tall house by the sea that the octopus of Thwop! wants to climb. KIT.house(g, n, o): n floors, each 210 wide and 118 high, its foot at y = 0, its middle at x = 0; on top the roof with its tiles and a flag. So it is n * 118 + 96 high.
+   o.what(i): what hangs on floor i, from the ground: [left, right], each 'awning', 'box', 'balcony' or 0. o.t: the clock, for the flag; o.flag: 0: without it. KIT.house.hold(i, side): where the octopus can hold on there: [x, y] of its middle. Large and still: draw it into a KIT.still */
+(function () {
+  'use strict';
+  const K = window.KIT, INK = '#2b2350', F = 118, H = 105, X = 50, WALL = '#ffe6d3', LIGHT = '#fff6ec', DARK = '#f9d0b4', LINE = '#f2b488';
+  const AW = ['#f0453f', '#13b3a8', '#ffb52e', '#5b8cff'], WHAT = [['awning', 'box'], ['box', 'awning'], ['awning', 'balcony'], ['balcony', 'awning']];
+  const balcony = (g, w, h) => { K.ink(g, K.box(-w / 2, h / 2 - 9, w, 11, 3), '#ffffff', INK, 3.4); g.strokeStyle = INK; g.lineCap = 'round'; for (const [c, l] of [[INK, 8], ['#ffffff', 3]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); for (let i = 0; i < 6; i++) { const x = -w / 2 + 7 + i * (w - 14) / 5; g.moveTo(x, -h / 2 + 6); g.lineTo(x, h / 2 - 9); } g.stroke(); } K.ink(g, K.box(-w / 2 - 3, -h / 2, w + 6, 9, 4), '#ffffff', INK, 3.4); };
+  K.house = (g, n, o) => {
+    o = o || {}; const top = -n * F, body = K.box(-H, top, H * 2, n * F + 8, 2), what = o.what || ((i) => WHAT[i % 4]); K.ink(g, body, WALL, INK, 4);
+    K.inside(g, body, () => { g.fillStyle = DARK; g.fillRect(H - 9, top, 9, n * F); for (let i = 0; i < n; i++) { const y = -(i + 1) * F; g.fillStyle = DARK; g.fillRect(-H, y + F - 11, H * 2, 11); g.fillStyle = LIGHT; g.fillRect(-H, y + F - 14, H * 2, 9); for (let j = 0; j < 4; j++) { const b = j % 2 ? 12 : 20, q = y + 4 + j * 25; g.fillStyle = LIGHT; g.fill(K.box(-H - 4, q, b + 4, 21, 3)); g.fill(K.box(H - b, q, b + 4, 21, 3)); } } });
+    for (let i = 0; i < n; i++) { const y = -i * F - 64, w = what(i); if (!i) { const d = K.box(-20, -86, 40, 88, 6); for (const s of [-1, 1]) K.at(g, s * 62, -58, 1, 0, (g) => K.pane(g, 30, 46, true)); K.solid(g, d, '#3f8fd0', '#2f72b0', INK, 4, 6, 0); K.ink(g, K.box(-11, -75, 22, 24, 4), '#d9f2fb', INK, 3); K.dot(g, 12, -36, 3, '#ffd257'); K.at(g, 0, -96, 1, 0, (g) => K.awning(g, 64, 32, '#f0453f')); continue; }
+      [-1, 1].forEach((s, j) => K.at(g, s * X, y, 1, 0, (g) => { K.pane(g, 38, 54, w[j] !== 'box' && w[j] !== 'balcony'); if (w[j] === 'awning') K.at(g, 0, -30, 1, 0, (g) => K.awning(g, 66, 34, AW[(i + j) % 4])); if (w[j] === 'box') K.at(g, 0, 32, 1, 0, (g) => K.flowers(g, 64, 28)); if (w[j] === 'balcony') K.at(g, 0, 24, 1, 0, (g) => balcony(g, 72, 38)); })); }
+    // the roof: tiles, a chimney, the flag that is the top of every climb
+    K.solid(g, K.box(36, top - 78, 24, 50, 3), '#ffffff', '#dfe3f5', INK, 4, 6, 0); const roof = K.poly([[-H + 18, top - 58], [H - 18, top - 58], [H + 14, top - 6], [-H - 14, top - 6]]); K.ink(g, roof, '#ff8f6b', INK, 4); K.inside(g, roof, () => { g.strokeStyle = '#e46d4b'; g.lineWidth = 3; for (let j = 0; j < 3; j++) for (let i = -9; i < 9; i++) { const x = i * 15 + (j % 2) * 7.5, y = top - 54 + j * 17; g.beginPath(); g.arc(x, y, 7.5, 0, Math.PI); g.stroke(); } }); K.line(g, roof, INK, 4); K.ink(g, K.box(-H - 18, top - 10, H * 2 + 36, 13, 5), '#ffffff', INK, 4);
+    if (o.flag === 0) return;
+    K.line(g, K.poly([[-30, top - 58], [-30, top - 128]]), INK, 8); K.line(g, K.poly([[-30, top - 58], [-30, top - 126]]), '#ffffff', 2.6); const v = Math.sin((o.t || 0) * 3) * 4; K.ink(g, K.smooth([[-28, top - 126], [-6, top - 130 + v], [20, top - 120 - v], [20, top - 98 - v], [-6, top - 106 + v], [-28, top - 102]], true, 0.6), '#ffc42e', INK, 3.6);
+  };
+  K.house.FLOOR = F; K.house.WIDE = H * 2; K.house.hold = (i, side) => { const w = WHAT[i % 4][side < 0 ? 0 : 1]; return [side * X, -i * F - 64 + (w === 'awning' ? -30 : w === 'box' ? 32 : 24), w]; };
+  // one piece of the wall, seen close: its ground is the panel's own colour, here only a few bricks
+  K.bricks = (g, x, y) => { g.fillStyle = 'rgba(226,130,70,.22)'; for (const [a, b] of [[0, 0], [24, 0], [11, 12], [35, 12]]) g.fill(K.box(x + a, y + b, 21, 9, 3)); };
+})();
